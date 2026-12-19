@@ -1,0 +1,71 @@
+/* Elshazly German Academy — Android APK Native Optimization & Offline Fallback CSS (v5.0) */
+:root {
+  --elz-der: #0284c7;
+  --elz-die: #e11d48;
+  --elz-das: #059669;
+  --elz-bg: #f8fafc;
+  --elz-card: #ffffff;
+  --elz-ink: #0f172a;
+  --elz-muted: #64748b;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--elz-bg);
+  color: var(--elz-ink);
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+  overflow-x: hidden;
+}
+
+body {
+  padding-top: var(--safe-top);
+  padding-bottom: calc(78px + var(--safe-bottom));
+}
+
+button, a, select, input, textarea {
+  touch-action: manipulation;
+}
+
+button, .btn-3d, .duo-option {
+  min-height: 40px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Native-feeling bottom nav safe-area padding for gesture bars */
+nav.fixed.bottom-0, #mobile-bottom-nav {
+  padding-bottom: max(6px, var(--safe-bottom)) !important;
+}
+
+/* Offline fallback utilities so cards stay readable even if CDN is unreachable */
+.art-der { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+.art-die { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+.art-das { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+.de-text, .de-block { direction: ltr; unicode-bidi: isolate; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+.de-block { text-align: left; }
+
+.avatar-speaking { box-shadow: 0 0 0 5px rgba(16,185,129,.45), 0 12px 24px rgba(0,0,0,.18); transform: scale(1.03); }
+.avatar-listening { box-shadow: 0 0 0 5px rgba(139,92,246,.5), 0 12px 24px rgba(0,0,0,.18); }
+.avatar-happy { box-shadow: 0 0 0 5px rgba(245,158,11,.55), 0 12px 24px rgba(0,0,0,.18); transform: scale(1.04); }
+
+/* Safe reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

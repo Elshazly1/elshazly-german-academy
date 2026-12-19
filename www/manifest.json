@@ -1,0 +1,15 @@
+{
+  "name": "Elshazly German Academy — A1",
+  "short_name": "Elshazly A1",
+  "description": "أكاديمية تفاعلية متكاملة لتعليم اللغة الألمانية من الصفر حتى نهاية مستوى A1",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f9",
+  "theme_color": "#0f766e",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

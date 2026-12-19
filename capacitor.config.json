@@ -1,0 +1,13 @@
+{
+  "appId": "com.elshazly.germanacademy",
+  "appName": "Elshazly German Academy",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "minWebViewVersion": 60
+  }
+}
