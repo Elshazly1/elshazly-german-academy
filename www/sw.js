@@ -1,4 +1,4 @@
-const CACHE_NAME = "elshazly-academy-v5.0-android";
+const CACHE_NAME = "elshazly-academy-v5.1-scrollfix";
 const APP_SHELL = [
   "./",
   "./index.html",
