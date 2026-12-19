@@ -28,7 +28,7 @@ jobs:
         run: python3 -m pip install --break-system-packages pillow || python3 -m pip install pillow
 
       - name: Install Capacitor dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Add Android platform & sync www
         run: |
