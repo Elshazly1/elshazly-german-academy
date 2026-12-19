@@ -23,11 +23,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Install Pillow for icon/splash setup
-        run: python3 -m pip install pillow
+        run: python3 -m pip install --break-system-packages pillow || python3 -m pip install pillow
 
       - name: Install Capacitor dependencies
         run: npm install
