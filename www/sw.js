@@ -1,4 +1,4 @@
-const CACHE_NAME = "elshazly-academy-v5.1-scrollfix";
+const CACHE_NAME = "elshazly-academy-v5.2-native-tts";
 const APP_SHELL = [
   "./",
   "./index.html",

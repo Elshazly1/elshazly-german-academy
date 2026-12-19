@@ -42,7 +42,21 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 }
 
 export function speakGerman(text, rate = 0.9, voiceURI = "", { onStart, onEnd } = {}) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  if (typeof window === "undefined") return false;
+  const safeRate = Math.max(0.45, Math.min(1.4, Number(rate) || 0.9));
+  const nativeTTS = window.Capacitor?.Plugins?.TextToSpeech;
+  if (nativeTTS && typeof nativeTTS.speak === "function") {
+    try {
+      if (typeof onStart === "function") onStart();
+      nativeTTS.stop().catch(() => {}).finally(() => {
+        nativeTTS.speak({ text: String(text), lang: "de-DE", rate: safeRate, pitch: 1.0, volume: 1.0, category: "ambient" })
+          .then(() => { if (typeof onEnd === "function") onEnd(); })
+          .catch(() => { if (typeof onEnd === "function") onEnd(); });
+      });
+      return true;
+    } catch { if (typeof onEnd === "function") onEnd(); }
+  }
+  if (!("speechSynthesis" in window)) return false;
   try {
     window.speechSynthesis.cancel();
     const utt = new SpeechSynthesisUtterance(String(text));
